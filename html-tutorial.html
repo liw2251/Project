@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 배우기 - 초보자 가이드</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #764ba2;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #667eea;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+            margin-top: 30px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            background: #f8f9ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #764ba2;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 20px;
+        }
+
+        p {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        body.dark-mode pre {
+            background: #1a1a1a;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        body.dark-mode h2 {
+            background: rgba(255,255,255,0.1);
+            color: #a8b3ff;
+            border-left-color: #a8b3ff;
+        }
+
+        body.dark-mode h3 {
+            background: rgba(255,255,255,0.05);
+            color: #c9b3ff;
+            border-left-color: #c9b3ff;
+        }
+
+        body.dark-mode p {
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode ul,
+        body.dark-mode ol {
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode li {
+            color: #d0d0d0;
+        }
+
+        body.dark-mode strong {
+            color: #a8b3ff;
+        }
+
+        body.dark-mode em {
+            color: #c9b3ff;
+        }
+
+        body.dark-mode a {
+            color: #a8b3ff;
+        }
+
+        body.dark-mode a:hover {
+            color: #c9b3ff;
+        }
+
+        ul, ol {
+            background: #fff;
+            padding: 20px 20px 20px 40px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            margin: 30px 0;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        em {
+            color: #764ba2;
+            font-style: italic;
+        }
+
+        h1 + p {
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+        }
+
+        h1:first-child {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body > p:last-child {
+            text-align: center;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switch">
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <h1>HTML 배우기</h1>
+    <p>HTML을 처음 배우시나요? 걱정 마세요! 이 페이지가 도움이 될 거예요.</p>
+
+    <hr>
+
+    <h2>1. HTML이란 무엇인가요?</h2>
+    <p><strong>HTML</strong>은 HyperText Markup Language의 약자입니다.</p>
+    <p>웹페이지를 만드는 언어로, <strong>태그(tag)</strong>를 사용해서 내용을 구조화합니다.</p>
+
+    <hr>
+
+    <h2>2. 기본 구조 이해하기</h2>
+    <p>모든 HTML 문서는 이렇게 시작합니다:</p>
+    <pre>
+&lt;!DOCTYPE html&gt;        ← 이 문서가 HTML5 문서라고 알려줌
+&lt;html lang="ko"&gt;       ← HTML 문서의 시작
+&lt;head&gt;                 ← 문서 정보를 담는 곳
+    &lt;title&gt;제목&lt;/title&gt;  ← 브라우저 탭에 보이는 제목
+&lt;/head&gt;
+&lt;body&gt;                 ← 실제로 화면에 보이는 내용
+    여기에 내용 작성!
+&lt;/body&gt;
+&lt;/html&gt;                ← HTML 문서의 끝
+    </pre>
+
+    <hr>
+
+    <h2>3. 자주 사용하는 태그들</h2>
+
+    <h3>📝 제목 태그 (Heading)</h3>
+    <h1>h1 - 가장 큰 제목</h1>
+    <h2>h2 - 두 번째로 큰 제목</h2>
+    <h3>h3 - 세 번째 제목</h3>
+    <h4>h4 - 네 번째 제목</h4>
+    <h5>h5 - 다섯 번째 제목</h5>
+    <h6>h6 - 가장 작은 제목</h6>
+    <p><em>사용법:</em> &lt;h1&gt;제목 내용&lt;/h1&gt;</p>
+
+    <hr>
+
+    <h3>📄 문단 태그 (Paragraph)</h3>
+    <p>이것은 문단입니다. p 태그를 사용합니다.</p>
+    <p>새로운 문단을 만들려면 새로운 p 태그를 사용하세요.</p>
+    <p><em>사용법:</em> &lt;p&gt;문단 내용&lt;/p&gt;</p>
+
+    <hr>
+
+    <h3>✏️ 텍스트 꾸미기</h3>
+    <p><strong>진하게(Bold)</strong> - &lt;strong&gt;텍스트&lt;/strong&gt;</p>
+    <p><em>기울임(Italic)</em> - &lt;em&gt;텍스트&lt;/em&gt;</p>
+    <p><u>밑줄</u> - &lt;u&gt;텍스트&lt;/u&gt;</p>
+
+    <hr>
+
+    <h3>📋 목록 만들기</h3>
+
+    <h4>순서 없는 목록 (Unordered List)</h4>
+    <ul>
+        <li>사과</li>
+        <li>바나나</li>
+        <li>오렌지</li>
+    </ul>
+    <pre>
+&lt;ul&gt;
+    &lt;li&gt;사과&lt;/li&gt;
+    &lt;li&gt;바나나&lt;/li&gt;
+&lt;/ul&gt;
+    </pre>
+
+    <h4>순서 있는 목록 (Ordered List)</h4>
+    <ol>
+        <li>첫 번째</li>
+        <li>두 번째</li>
+        <li>세 번째</li>
+    </ol>
+    <pre>
+&lt;ol&gt;
+    &lt;li&gt;첫 번째&lt;/li&gt;
+    &lt;li&gt;두 번째&lt;/li&gt;
+&lt;/ol&gt;
+    </pre>
+
+    <hr>
+
+    <h3>🔗 링크 만들기</h3>
+    <p><a href="https://www.google.com">구글로 가기</a></p>
+    <p><em>사용법:</em> &lt;a href="주소"&gt;링크 텍스트&lt;/a&gt;</p>
+
+    <hr>
+
+    <h3>🖼️ 이미지 넣기</h3>
+    <p><em>사용법:</em> &lt;img src="이미지주소" alt="이미지설명"&gt;</p>
+    <p><strong>참고:</strong> img 태그는 닫는 태그가 없어요!</p>
+
+    <hr>
+
+    <h3>➖ 수평선 만들기</h3>
+    <p>&lt;hr&gt; 태그를 사용하면 이런 줄을 그을 수 있어요:</p>
+    <hr>
+
+    <hr>
+
+    <h3>📦 줄바꿈</h3>
+    <p>줄을<br>바꾸고<br>싶을 때는<br>&lt;br&gt; 태그를 사용합니다.</p>
+
+    <hr>
+
+    <h2>4. 연습 과제</h2>
+    <p>이제 직접 만들어보세요!</p>
+    <ol>
+        <li>자신의 이름을 h1 태그로 작성하기</li>
+        <li>자기소개를 p 태그로 작성하기</li>
+        <li>좋아하는 음식 3가지를 ul과 li로 목록 만들기</li>
+        <li>좋아하는 웹사이트 링크 추가하기</li>
+    </ol>
+
+    <hr>
+
+    <h2>5. 중요한 팁!</h2>
+    <ul>
+        <li><strong>여는 태그</strong>가 있으면 반드시 <strong>닫는 태그</strong>도 있어야 해요! (예외: img, br, hr)</li>
+        <li>태그는 <strong>대소문자</strong>를 구분하지 않지만, 소문자로 쓰는 게 관례입니다</li>
+        <li>들여쓰기를 잘 하면 코드를 읽기 쉬워집니다</li>
+        <li>코드를 저장한 후 <strong>브라우저를 새로고침</strong>하면 변경사항을 볼 수 있어요</li>
+    </ul>
+
+    <hr>
+
+    <h2>✅ 다음 단계</h2>
+    <p>HTML을 익혔다면 다음을 배워보세요:</p>
+    <ol>
+        <li><strong>CSS</strong> - 웹페이지를 예쁘게 꾸미기</li>
+        <li><strong>JavaScript</strong> - 웹페이지에 동작 추가하기</li>
+    </ol>
+
+    <hr>
+
+    <p><strong>축하합니다! 🎉</strong></p>
+    <p>이 페이지를 보고 계시다면 이미 HTML을 사용하고 있는 거예요!</p>
+    <p><em>이 페이지의 코드를 직접 수정해보면서 연습해보세요.</em></p>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // 저장된 테마 불러오기
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.checked = true;
+        }
+
+        // 테마 전환 이벤트
+        themeToggle.addEventListener('change', () => {
+            body.classList.toggle('dark-mode');
+
+            // 테마 저장
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

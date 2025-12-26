@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공항 영어 단어장</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1d2e 50%, #2a2d3e 100%);
+        }
+
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2a5298;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #e0e7ff;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .category {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .category h2 {
+            color: #1e3c72;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2a5298;
+            font-size: 1.8em;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .vocab-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+            transition: all 0.3s;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left-color: #1e3c72;
+        }
+
+        .english {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .korean {
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .example {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 8px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tip-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 5px solid #ffc107;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tip-box h3 {
+            color: #f57c00;
+            margin-top: 0;
+        }
+
+        .tip-box ul {
+            color: #333;
+        }
+
+        body.dark-mode .category {
+            background: rgba(255,255,255,0.08);
+        }
+
+        body.dark-mode .category h2 {
+            color: #a8c0ff;
+            border-bottom-color: #5a7ab8;
+        }
+
+        body.dark-mode .vocab-item {
+            background: linear-gradient(135deg, #2a2d3e 0%, #1e212e 100%);
+            border-left-color: #5a7ab8;
+        }
+
+        body.dark-mode .vocab-item:hover {
+            border-left-color: #a8c0ff;
+        }
+
+        body.dark-mode .english {
+            color: #a8c0ff;
+        }
+
+        body.dark-mode .korean {
+            color: #c0c0c0;
+        }
+
+        body.dark-mode .example {
+            color: #999;
+            border-top-color: #444;
+        }
+
+        body.dark-mode .tip-box {
+            background: rgba(255,255,255,0.08);
+            border-left-color: #ffb84d;
+        }
+
+        body.dark-mode .tip-box h3 {
+            color: #ffb84d;
+        }
+
+        body.dark-mode .tip-box ul {
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .tip-box li {
+            color: #c0c0c0;
+        }
+
+        body.dark-mode .tip-box strong {
+            color: #a8c0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switch">
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <h1>✈️ 공항 영어 단어장</h1>
+    <p class="subtitle">여행 필수 영어 표현 모음</p>
+
+    <div class="category">
+        <h2><span class="emoji">🎫</span>체크인 & 탑승</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item">
+                <div class="english">Check-in</div>
+                <div class="korean">체크인, 탑승 수속</div>
+                <div class="example">"Where is the check-in counter?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Boarding pass</div>
+                <div class="korean">탑승권</div>
+                <div class="example">"Here is my boarding pass."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Gate</div>
+                <div class="korean">탑승구</div>
+                <div class="example">"Which gate should I go to?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Flight</div>
+                <div class="korean">항공편, 비행</div>
+                <div class="example">"My flight is delayed."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Departure</div>
+                <div class="korean">출발</div>
+                <div class="example">"What time is the departure?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Arrival</div>
+                <div class="korean">도착</div>
+                <div class="example">"The arrival time is 3 PM."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2><span class="emoji">🧳</span>수하물</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item">
+                <div class="english">Baggage / Luggage</div>
+                <div class="korean">수하물, 짐</div>
+                <div class="example">"Where is the baggage claim?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Carry-on</div>
+                <div class="korean">기내 반입 수하물</div>
+                <div class="example">"This is my carry-on bag."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Checked baggage</div>
+                <div class="korean">위탁 수하물</div>
+                <div class="example">"How many checked bags can I bring?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Overweight</div>
+                <div class="korean">초과 중량</div>
+                <div class="example">"Your bag is overweight."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Baggage claim</div>
+                <div class="korean">수하물 찾는 곳</div>
+                <div class="example">"Go to baggage claim area B."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Lost luggage</div>
+                <div class="korean">분실 수하물</div>
+                <div class="example">"I need to report lost luggage."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2><span class="emoji">🛂</span>출입국 심사</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item">
+                <div class="english">Passport</div>
+                <div class="korean">여권</div>
+                <div class="example">"May I see your passport?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Immigration</div>
+                <div class="korean">출입국 심사</div>
+                <div class="example">"Where is immigration?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Customs</div>
+                <div class="korean">세관</div>
+                <div class="example">"Go through customs."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Visa</div>
+                <div class="korean">비자</div>
+                <div class="example">"Do I need a visa?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Declare</div>
+                <div class="korean">신고하다</div>
+                <div class="example">"Do you have anything to declare?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Purpose of visit</div>
+                <div class="korean">방문 목적</div>
+                <div class="example">"What is your purpose of visit?"</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2><span class="emoji">✈️</span>기내</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item">
+                <div class="english">Aisle seat</div>
+                <div class="korean">통로 좌석</div>
+                <div class="example">"I prefer an aisle seat."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Window seat</div>
+                <div class="korean">창가 좌석</div>
+                <div class="example">"Can I get a window seat?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Seat belt</div>
+                <div class="korean">안전벨트</div>
+                <div class="example">"Please fasten your seat belt."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Tray table</div>
+                <div class="korean">접이식 테이블</div>
+                <div class="example">"Put your tray table up."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Flight attendant</div>
+                <div class="korean">승무원</div>
+                <div class="example">"Call the flight attendant."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Turbulence</div>
+                <div class="korean">난기류</div>
+                <div class="example">"We expect some turbulence."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2><span class="emoji">ℹ️</span>기타 유용한 표현</h2>
+        <div class="vocab-grid">
+            <div class="vocab-item">
+                <div class="english">Terminal</div>
+                <div class="korean">터미널</div>
+                <div class="example">"Which terminal is my flight?"</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Connecting flight</div>
+                <div class="korean">환승 항공편</div>
+                <div class="example">"I have a connecting flight."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Delay</div>
+                <div class="korean">지연</div>
+                <div class="example">"The flight is delayed by 2 hours."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Cancellation</div>
+                <div class="korean">취소</div>
+                <div class="example">"Flight cancellation notice."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Security check</div>
+                <div class="korean">보안 검색</div>
+                <div class="example">"Go through security check."</div>
+            </div>
+            <div class="vocab-item">
+                <div class="english">Duty-free shop</div>
+                <div class="korean">면세점</div>
+                <div class="example">"Where is the duty-free shop?"</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tip-box">
+        <h3>💡 공항에서 자주 쓰는 문장</h3>
+        <ul>
+            <li><strong>"Where is the check-in counter for Korean Air?"</strong> - 대한항공 체크인 카운터가 어디인가요?</li>
+            <li><strong>"Can I have a window seat, please?"</strong> - 창가 자리로 주실 수 있나요?</li>
+            <li><strong>"How long is the layover?"</strong> - 경유 시간이 얼마나 되나요?</li>
+            <li><strong>"I'm here for sightseeing."</strong> - 관광 목적으로 왔습니다.</li>
+            <li><strong>"My luggage didn't arrive."</strong> - 제 짐이 도착하지 않았습니다.</li>
+            <li><strong>"Could you help me with my bag?"</strong> - 짐 좀 도와주시겠어요?</li>
+        </ul>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // 저장된 테마 불러오기
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.checked = true;
+        }
+
+        // 테마 전환 이벤트
+        themeToggle.addEventListener('change', () => {
+            body.classList.toggle('dark-mode');
+
+            // 테마 저장
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
